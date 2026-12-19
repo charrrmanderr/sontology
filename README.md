@@ -2,6 +2,18 @@
 
 Ontological representation of sonic media
 
+#### Installation
+```
+brew install node
+brew install pnpm
+```
+
+#### To run
+````
+cd app/web/
+pnpm dlx vite
+````
+
 ## Directory Structure
 
 This project is organized as a **monorepo** (using `pnpm` workspaces) to keep pure timing logic, audio synthesis, visual rendering, and the user interface cleanly separated.
