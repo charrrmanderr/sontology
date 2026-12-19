@@ -1,6 +1,6 @@
 # sontology
 
-A modular, browser-based audio rendering and visualization engine inspired by the architecture of Strudel.
+Ontological representation of sonic media
 
 ## Directory Structure
 
