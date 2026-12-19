@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    { "id": "v0", "radius": 24, "fillColor": "#ffffff", "strokeColor": "#000000", "lineWidth": 3 },
+    { "id": "v1", "radius": 24, "fillColor": "#ffffff", "strokeColor": "#000000", "lineWidth": 3 },
+    { "id": "v2", "radius": 24, "fillColor": "#ffffff", "strokeColor": "#000000", "lineWidth": 3 },
+    { "id": "v3", "radius": 24, "fillColor": "#ffffff", "strokeColor": "#000000", "lineWidth": 3 },
+    { "id": "v4", "radius": 24, "fillColor": "#ffffff", "strokeColor": "#000000", "lineWidth": 3 }
+  ],
+  "edges": [
+    { "source": "v0", "target": "v1", "strokeColor": "#000000", "lineWidth": 2 },
+    { "source": "v0", "target": "v2", "strokeColor": "#000000", "lineWidth": 2 },
+    { "source": "v0", "target": "v3", "strokeColor": "#000000", "lineWidth": 2 },
+    { "source": "v0", "target": "v4", "strokeColor": "#000000", "lineWidth": 2 },
+    { "source": "v1", "target": "v2", "strokeColor": "#000000", "lineWidth": 2 },
+    { "source": "v1", "target": "v3", "strokeColor": "#000000", "lineWidth": 2 },
+    { "source": "v1", "target": "v4", "strokeColor": "#000000", "lineWidth": 2 },
+    { "source": "v2", "target": "v3", "strokeColor": "#000000", "lineWidth": 2 },
+    { "source": "v2", "target": "v4", "strokeColor": "#000000", "lineWidth": 2 },
+    { "source": "v3", "target": "v4", "strokeColor": "#000000", "lineWidth": 2 }
+  ]
+}
