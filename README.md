@@ -24,7 +24,7 @@ my-audio-app/
 │   ├── core/          # Pure TS: timing, event data structures, math
 │   ├── audio/         # Web Audio API engine & lookahead scheduler
 │   └── visuals/       # Canvas/WebGL renderers reading from core + audio time
-├── apps/
+├── app/
 │   └── web/           # HTML/Vite app wiring the packages together
 └── package.json       # Workspace configuration and root scripts
 ```
@@ -50,7 +50,7 @@ my-audio-app/
 * Runs an independent `requestAnimationFrame` loop to draw waveforms, timelines, scopes, or reactive visuals onto an HTML5 `<canvas>` (2D) or WebGL context.
 * Never triggers audio events directly, ensuring UI frame drops never interrupt audio playback.
 
-### `apps/web/`
+### `app/web/`
 **Purpose:** The browser application shell.
 * Built with HTML, CSS, and Vite.
 * Imports `core`, `audio`, and `visuals` and wires them together.
