@@ -6,7 +6,7 @@ settings:
 
 importers:
 
-  app/web:
+  apps/web:
     dependencies:
       '@sontology/audio':
         specifier: workspace:*

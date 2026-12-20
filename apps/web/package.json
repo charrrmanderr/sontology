@@ -1,0 +1,16 @@
+{
+  "name": "@sontology/web",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@sontology/audio": "workspace:*",
+    "@sontology/visual": "workspace:*",
+    "@sontology/core": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
