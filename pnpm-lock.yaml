@@ -8,6 +8,12 @@ importers:
 
   app/web:
     dependencies:
+      '@sontology/audio':
+        specifier: workspace:*
+        version: link:../../packages/audio
+      '@sontology/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@sontology/visual':
         specifier: workspace:*
         version: link:../../packages/visual
@@ -15,6 +21,10 @@ importers:
       vite:
         specifier: ^6.0.0
         version: 6.4.6
+
+  packages/audio: {}
+
+  packages/core: {}
 
   packages/visual: {}
 
