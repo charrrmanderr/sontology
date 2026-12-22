@@ -1,0 +1,5 @@
+{
+  "playPause": ["Meta", "."],
+  "restart": ["Meta", "Enter"],
+  "stop": ["Meta", "/"]
+}
