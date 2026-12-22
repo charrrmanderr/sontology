@@ -1,10 +1,10 @@
-let audioCtx: AudioContext | null = null;
+let audioCtx = null;
 
 /**
  * Returns the shared AudioContext, creating and resuming it if needed.
  * Must be called from a user gesture (like a click) the first time.
  */
-export function getAudioContext(): AudioContext {
+export function getAudioContext() {
   if (!audioCtx) {
     audioCtx = new AudioContext();
   }

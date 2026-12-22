@@ -1,4 +1,4 @@
-const NOTE_OFFSETS: Record<string, number> = {
+const NOTE_OFFSETS = {
   C: 0,
   D: 2,
   E: 4,
@@ -12,7 +12,11 @@ const NOTE_OFFSETS: Record<string, number> = {
  * Converts a musical note string (e.g., "C4", "A4", "F#3", "Bb5")
  * into its frequency in Hertz (equal temperament, A4 = 440 Hz).
  */
-export function noteToHz(note: string): number {
+export function noteToHz(note) {
+  if (typeof note !== 'string') {
+    throw new Error(`Invalid note: expected a string, got ${typeof note}`);
+  }
+
   const match = note.trim().match(/^([A-Ga-g])([#b]?)(-?\d+)$/);
 
   if (!match) {

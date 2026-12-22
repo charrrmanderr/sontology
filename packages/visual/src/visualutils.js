@@ -1,35 +1,27 @@
-export interface Point {
-  x: number;
-  y: number;
-}
-
-export interface GraphNodeInput {
-  id: string;
-}
-
-export interface GraphEdgeInput {
-  source: string;
-  target: string;
-  length?: number;
-}
-
 /**
  * Automatically computes a 2D graph layout using a force-directed
  * spring algorithm that respects edge weights (weight = 1 / length).
  */
 export function computeForceLayout(
-  nodes: GraphNodeInput[],
-  edges: GraphEdgeInput[],
-  centerX: number,
-  centerY: number,
-  layoutRadius: number = 180,
-  iterations: number = 300
-): Record<string, Point> {
+  nodes,
+  edges,
+  centerX,
+  centerY,
+  layoutRadius = 180,
+  iterations = 300
+) {
+  if (!Array.isArray(nodes)) {
+    throw new Error('computeForceLayout: nodes must be an array');
+  }
+  if (!Array.isArray(edges)) {
+    throw new Error('computeForceLayout: edges must be an array');
+  }
+
   const count = nodes.length;
   if (count === 0) return {};
 
   // Initialize nodes evenly in a circle (prevents degenerate overlap/collinearity)
-  const positions: Record<string, Point> = {};
+  const positions = {};
   nodes.forEach((node, i) => {
     const angle = -Math.PI / 2 + (2 * Math.PI * i) / count;
     positions[node.id] = {
@@ -43,7 +35,7 @@ export function computeForceLayout(
   const damping = 0.1;
 
   for (let iter = 0; iter < iterations; iter++) {
-    const forces: Record<string, Point> = {};
+    const forces = {};
     for (const node of nodes) {
       forces[node.id] = { x: 0, y: 0 };
     }

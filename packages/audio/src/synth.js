@@ -1,26 +1,28 @@
-import { getAudioContext } from './audiocontext';
+import { getAudioContext } from './audiocontext.js';
 
-export interface ToneStyle {
-  frequency: number;
-  duration: number;
-  type: OscillatorType;
-  gain: number;
-  startTime?: number;
-}
-
-export const defaultToneStyle: ToneStyle = {
+export const defaultToneStyle = {
   frequency: 440,
   duration: 0.5,
-  type: 'sine',
+  type: 'triangle',
   gain: 0.2,
 };
 
 /**
  * Schedules a synthesized tone at a specific timestamp on the Web Audio clock.
  */
-export function scheduleTone(style: Partial<ToneStyle> = {}) {
+export function scheduleTone(style = {}) {
   const ctx = getAudioContext();
   const options = { ...defaultToneStyle, ...style };
+
+  if (typeof options.frequency !== 'number' || options.frequency <= 0) {
+    throw new Error(`scheduleTone: invalid frequency (${options.frequency})`);
+  }
+  if (typeof options.duration !== 'number' || options.duration <= 0) {
+    throw new Error(`scheduleTone: invalid duration (${options.duration})`);
+  }
+  if (typeof options.gain !== 'number' || options.gain <= 0) {
+    throw new Error(`scheduleTone: invalid gain (${options.gain})`);
+  }
 
   const osc = ctx.createOscillator();
   const gainNode = ctx.createGain();
@@ -45,7 +47,7 @@ export function scheduleTone(style: Partial<ToneStyle> = {}) {
 /**
  * Convenience wrapper that plays a tone immediately (startTime = now).
  */
-export function playTone(style: Omit<Partial<ToneStyle>, 'startTime'> = {}) {
+export function playTone(style = {}) {
   const ctx = getAudioContext();
   scheduleTone({ ...style, startTime: ctx.currentTime });
 }

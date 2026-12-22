@@ -7,10 +7,24 @@
 }
 
 html,
-body,
-#app {
+body {
+  margin: 0;
+  padding: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #ffffff; /* Dark blank canvas */
+
+  /* WATER */
+  /* background-image: url('https://media.giphy.com/media/QjkkR8Nn0clgYcnOtC/giphy.gif'); */
+
+  /* GRASS */
+  background-image: url('https://media.giphy.com/media/Ny6tc0CUS0CmQ/giphy.gif');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+canvas {
+  display: block;
 }
