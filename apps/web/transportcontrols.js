@@ -1,20 +1,27 @@
-/* Play, Pause, Stop, Restart */
+// apps/web/transportcontrols.js
+import { createGraphWalker } from '@sontology/core';
+import { getKeyboardShortcut } from './utilities/keyboardutils.js';
+import { mapInput } from './utilities/interactivityutils.js';
 
-export function createTransportControls({
+export function transportControls({
   scheduler,
-  resetWalker,
+  walkers,
+  getGraph,
   startVisualLoop,
   stopVisualLoop,
-  clearVisual,
-  setPausedNodeIds,
-  playPauseBtn,
+  drawClearedGraph,
 }) {
-  const updatePlayPauseLabel = () => {
-    if (playPauseBtn) {
-      playPauseBtn.textContent = scheduler.isPlaying ? 'Pause' : 'Play';
-    }
-  };
+  let pausedNodeIds = null;
 
+  // Local helpers
+  const resetWalker = () => { walkers.alive = createGraphWalker(getGraph()) };
+
+  const clearVisual = () => { drawClearedGraph() };
+
+  const setPausedNodeIds = (ids) => { pausedNodeIds = ids };
+
+
+  // Transport actions
   const onPlayPause = () => {
     if (scheduler.isPlaying) {
       setPausedNodeIds(scheduler.getActiveEvents().map((e) => e.nodeId));
@@ -46,5 +53,27 @@ export function createTransportControls({
     updatePlayPauseLabel();
   };
 
-  return { onPlayPause, onRestart, onStop };
+  // Map inputs -> actions
+  const playPauseBtn = document.getElementById('btn-play-pause');
+  const playPauseShortcut = getKeyboardShortcut('playPause');
+  mapInput(playPauseBtn, onPlayPause);
+  mapInput(playPauseShortcut, onPlayPause);
+
+  const restartBtn = document.getElementById('btn-restart');
+  const restartShortcut = getKeyboardShortcut('restart');
+  mapInput(restartBtn, onRestart);
+  mapInput(restartShortcut, onRestart);
+
+  const stopBtn = document.getElementById('btn-stop');
+  const stopShortcut = getKeyboardShortcut('stop');
+  mapInput(stopBtn, onStop);
+  mapInput(stopShortcut, onStop);
+  
+  const updatePlayPauseLabel = () => {
+    if (playPauseBtn) {
+      playPauseBtn.textContent = scheduler.isPlaying ? 'Pause' : 'Play';
+    }
+  };
+  
+  return () => pausedNodeIds;
 }

@@ -1,3 +1,67 @@
+/*
+This utilities script contains the following functions:
+- drawGraph
+- computeForceLayout
+*/
+
+import { drawVertex, defaultVertexStyle } from './vertex.js';
+import { drawEdge, defaultEdgeStyle } from './edge.js';
+
+export function drawGraph(ctx, width, height, graph, activeNodeIds = []) {
+  if (!ctx) {
+    throw new Error('drawGraph: valid 2D context is required');
+  }
+  if (!Array.isArray(activeNodeIds)) {
+    throw new Error(
+      `drawGraph: activeNodeIds must be an array, got ${typeof activeNodeIds}`
+    );
+  }
+
+  ctx.clearRect(0, 0, width, height);
+
+  const layoutRadius = Math.min(width, height) * 0.3;
+  const positions = computeForceLayout(
+    graph.nodes,
+    graph.edges,
+    width / 2,
+    height / 2,
+    layoutRadius
+  );
+
+  // Edges
+  for (const edge of graph.edges) {
+    const start = positions[edge.source];
+    const end = positions[edge.target];
+
+    if (start && end) {
+      drawEdge(ctx, start.x, start.y, end.x, end.y, {
+        ...defaultEdgeStyle,
+        strokeColor: edge.strokeColor ?? defaultEdgeStyle.strokeColor,
+        lineWidth: edge.lineWidth ?? defaultEdgeStyle.lineWidth,
+      });
+    }
+  }
+
+  // Vertices
+  for (const node of graph.nodes) {
+    const pos = positions[node.id];
+    const isActive = activeNodeIds.includes(node.id);
+
+    if (pos) {
+      const baseRadius = node.radius ?? defaultVertexStyle.radius;
+
+      drawVertex(ctx, pos.x, pos.y, {
+        ...defaultVertexStyle,
+        radius: isActive ? baseRadius * 1.25 : baseRadius,
+        fillColor: isActive ? '#000000' : (node.fillColor ?? defaultVertexStyle.fillColor),
+        strokeColor: node.strokeColor ?? defaultVertexStyle.strokeColor,
+        lineWidth: node.lineWidth ?? defaultVertexStyle.lineWidth,
+      });
+    }
+  }
+}
+
+
 /**
  * Automatically computes a 2D graph layout using a force-directed
  * spring algorithm that respects edge weights (weight = 1 / length).

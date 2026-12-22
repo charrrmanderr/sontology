@@ -1,4 +1,4 @@
-import shortcuts from './keyboardshortcuts.json';
+import shortcuts from '../keyboardshortcuts.json';
 
 const shortcutBindings = [];
 const pressedKeys = new Set();
