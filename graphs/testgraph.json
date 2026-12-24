@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    { "id": "v0", "note": "C4" },
+    { "id": "v1", "note": "D4" },
+    { "id": "v2", "note": "Eb4" },
+    { "id": "v3", "note": "G4" },
+    { "id": "v4", "note": "Bb4" }
+  ],
+  "edges": [
+    { "source": "v0", "target": "v0", "length": 1 },
+    { "source": "v0", "target": "v1", "length": 1 },
+    { "source": "v1", "target": "v2", "length": 1 },
+    { "source": "v2", "target": "v3", "length": 1 },
+    { "source": "v3", "target": "v4", "length": 1 },
+    { "source": "v4", "target": "v2", "length": 1 }
+  ]
+}

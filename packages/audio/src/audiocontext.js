@@ -1,17 +1,18 @@
-let audioCtx = null;
-
 /**
  * Returns the shared AudioContext, creating and resuming it if needed.
  * Must be called from a user gesture (like a click) the first time.
  */
-export function getAudioContext() {
-  if (!audioCtx) {
-    audioCtx = new AudioContext();
-  }
+// let audioCtx = null;
+// export function getAudioContext() {
+//   if (!audioCtx) {
+//     audioCtx = new AudioContext();
+//   }
 
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
+//   if (audioCtx.state === 'suspended') {
+//     audioCtx.resume();
+//   }
 
-  return audioCtx;
-}
+//   return audioCtx;
+// }
+
+export { getAudioContext } from 'superdough';

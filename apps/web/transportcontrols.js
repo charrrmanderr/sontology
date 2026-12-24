@@ -71,7 +71,10 @@ export function transportControls({
   
   const updatePlayPauseLabel = () => {
     if (playPauseBtn) {
-      playPauseBtn.textContent = scheduler.isPlaying ? 'Pause' : 'Play';
+      const isPlaying = Boolean(scheduler.isPlaying);
+      playPauseBtn.classList.toggle('is-playing', isPlaying);
+      playPauseBtn.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
+      playPauseBtn.setAttribute('title', isPlaying ? 'Pause' : 'Play');
     }
   };
   

@@ -1,3 +1,4 @@
+import { superdough } from 'superdough';
 import { getAudioContext } from './audiocontext.js';
 
 export const defaultToneStyle = {
@@ -6,6 +7,28 @@ export const defaultToneStyle = {
   type: 'triangle',
   gain: 0.2,
 };
+
+export function scheduleSound(event, startTime, durationSec) {
+  if (!event) return;
+
+  // Allow silent/structural nodes with no audio parameters
+  const sound = event.sound ?? event.s;
+  if (sound === undefined && event.note === undefined) return;
+
+  // Strip graph-only metadata, pass everything else straight to superdough
+  const { nodeId, id, ...params } = event;
+  const safeStartTime = Math.max(startTime, getAudioContext().currentTime);
+
+  superdough(
+    {
+      ...params,
+      s: sound ?? 'gm_piano',
+      gain: params.gain ?? 0.8,
+    },
+    safeStartTime,
+    durationSec
+  );
+}
 
 /**
  * Schedules a synthesized tone at a specific timestamp on the Web Audio clock.

@@ -22,7 +22,14 @@ importers:
         specifier: ^6.0.0
         version: 6.4.6
 
-  packages/audio: {}
+  packages/audio:
+    dependencies:
+      '@strudel/soundfonts':
+        specifier: ^1.4.0
+        version: 1.4.0
+      superdough:
+        specifier: ^1.4.0
+        version: 1.4.0
 
   packages/core: {}
 
@@ -329,6 +336,26 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@strudel/core@1.3.0':
+    resolution: {integrity: sha512-9uNAgK2JDLotOQ/wdGpe0ubjQDNW4eHmxentBEAD4o2NP8Mkskkk5/KTnqV/ihDIzxEmizvB46u1k3YsJmMjEQ==}
+    engines: {node: '>=18.0.0'}
+
+  '@strudel/draw@1.3.0':
+    resolution: {integrity: sha512-SVss0aQXRgNzn1T1cGaaNVmyoaO4gtjjrKHCz4RccFLw1tP4wtskGdqaVKZxqCoNmCIn/bPAqTxxa5r97tU7ng==}
+    engines: {node: '>=18.0.0'}
+
+  '@strudel/pattern@1.3.0':
+    resolution: {integrity: sha512-OnY+4s4hBK5CQl5xff0JaHKe7lfqr8AvAPS2uoE+YONizS/jqol7tLwuSS8FsJDj9tu4ZdFBy0wZSCcKyCAbAg==}
+    engines: {node: '>=18.0.0'}
+
+  '@strudel/soundfonts@1.4.0':
+    resolution: {integrity: sha512-j0+kMnO7HPULDXbDDGbCCYXWOXrmGMblihP8OAwU3gB0iKJPmh4gCgKu+Wj0/0dIj/RUaoXYFxz91DmQIA9wog==}
+    engines: {node: '>=18.0.0'}
+
+  '@strudel/webaudio@1.4.0':
+    resolution: {integrity: sha512-kpg5AvyN9JQDpl8GdI0gr15Pg6WKL0i+UneebT61UdxLVaFWnTw9CmIN8x6pushG06bEn7NSE52GVcliM8JCHw==}
+    engines: {node: '>=18.0.0'}
+
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
@@ -346,6 +373,9 @@ packages:
       picomatch:
         optional: true
 
+  fraction.js@5.3.4:
+    resolution: {integrity: sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==}
+
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
@@ -355,6 +385,10 @@ packages:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
+
+  nanostores@0.11.4:
+    resolution: {integrity: sha512-k1oiVNN4hDK8NcNERSZLQiMfRzEGtfnvZvdBvey3SQbgn8Dcrk0h1I6vpxApjb10PFUflZrgJ2WEZyJQ+5v7YQ==}
+    engines: {node: ^18.0.0 || >=20.0.0}
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -372,9 +406,22 @@ packages:
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
+  sfumato@0.1.2:
+    resolution: {integrity: sha512-j2s5BLUS5VUNtaK1l+v+yal3XjjV7JXCQIwE5Xs4yiQ3HJ+2Fc/dd3IkkrVHn0AJO2epShSWVoP3GnE0TvPdMg==}
+
+  soundfont2@0.4.0:
+    resolution: {integrity: sha512-537WiurDBRbDLVhJMxXLE06D6yWxJCidfPClnibZ0f8dKMDpv+0fIfwCQ8pELE0JqKX05SOJosNJgKzQobaAEA==}
+
+  soundfont2@0.5.0:
+    resolution: {integrity: sha512-dcmNVtHT/Y8BOOrtmjt7hn6Bk6bB1g+O2bWB9fa6emW7kfwiEiEL4VvGQfwVt8g0m58LyoqVyuQ4ZFukMLwGHQ==}
+
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
+
+  superdough@1.4.0:
+    resolution: {integrity: sha512-AGcPub70kcY2ZckoC57xJU3QzKSKJVnXt5T2Yqje0uvy2FYJd9KPc78WNrQ/Euq1v2XePatii1GSp5Xo6OTc0w==}
+    engines: {node: '>=18.0.0'}
 
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
@@ -578,6 +625,33 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.71.1':
     optional: true
 
+  '@strudel/core@1.3.0':
+    dependencies:
+      '@strudel/pattern': 1.3.0
+      fraction.js: 5.3.4
+
+  '@strudel/draw@1.3.0':
+    dependencies:
+      '@strudel/core': 1.3.0
+
+  '@strudel/pattern@1.3.0':
+    dependencies:
+      fraction.js: 5.3.4
+
+  '@strudel/soundfonts@1.4.0':
+    dependencies:
+      '@strudel/core': 1.3.0
+      '@strudel/webaudio': 1.4.0
+      sfumato: 0.1.2
+      soundfont2: 0.5.0
+
+  '@strudel/webaudio@1.4.0':
+    dependencies:
+      '@strudel/core': 1.3.0
+      '@strudel/draw': 1.3.0
+      '@strudel/pattern': 1.3.0
+      superdough: 1.4.0
+
   '@types/estree@1.0.11': {}
 
   esbuild@0.25.12:
@@ -613,10 +687,14 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
+  fraction.js@5.3.4: {}
+
   fsevents@2.3.3:
     optional: true
 
   nanoid@3.3.20: {}
+
+  nanostores@0.11.4: {}
 
   picocolors@1.1.1: {}
 
@@ -660,7 +738,19 @@ snapshots:
       '@rollup/rollup-win32-x64-msvc': 4.71.1
       fsevents: 2.3.3
 
+  sfumato@0.1.2:
+    dependencies:
+      soundfont2: 0.4.0
+
+  soundfont2@0.4.0: {}
+
+  soundfont2@0.5.0: {}
+
   source-map-js@1.3.0: {}
+
+  superdough@1.4.0:
+    dependencies:
+      nanostores: 0.11.4
 
   tinyglobby@0.2.17:
     dependencies:

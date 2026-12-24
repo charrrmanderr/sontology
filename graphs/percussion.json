@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    { "id": "bd", "sound": "bd" },
+    { "id": "cp", "sound": "cp" }
+  ],
+  "edges": [
+    { "source": "bd", "target": "cp", "length": 1 },
+    { "source": "cp", "target": "bd", "length": 1 }
+  ]
+}

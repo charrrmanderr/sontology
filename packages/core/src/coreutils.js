@@ -4,28 +4,25 @@
  * - edges: Array of { source: string, target: string, ... }
  */
 export function validateGraph(graph) {
-  if (!graph || typeof graph !== 'object') {
-    throw new Error(`Invalid graph: expected an object, got ${typeof graph}`);
-  }
-  if (!Array.isArray(graph.nodes)) {
-    throw new Error('Invalid graph: "nodes" must be an array');
-  }
-  if (!Array.isArray(graph.edges)) {
-    throw new Error('Invalid graph: "edges" must be an array');
+  if (!graph || !Array.isArray(graph.nodes) || !Array.isArray(graph.edges)) {
+    throw new Error('validateGraph: graph must have nodes and edges arrays');
   }
 
+  const nodeIds = new Set();
   for (const node of graph.nodes) {
-    if (typeof node?.id !== 'string' || typeof node?.note !== 'string') {
-      throw new Error(
-        `Invalid node: each node must have string "id" and "note" fields (got ${JSON.stringify(node)})`
-      );
+    if (!node || node.id === undefined || node.id === null) {
+      throw new Error('validateGraph: every node must have an id');
     }
+    if (nodeIds.has(node.id)) {
+      throw new Error(`validateGraph: duplicate node id "${node.id}"`);
+    }
+    nodeIds.add(node.id);
   }
 
   for (const edge of graph.edges) {
-    if (typeof edge?.source !== 'string' || typeof edge?.target !== 'string') {
+    if (!nodeIds.has(edge.source) || !nodeIds.has(edge.target)) {
       throw new Error(
-        `Invalid edge: each edge must have string "source" and "target" fields (got ${JSON.stringify(edge)})`
+        `validateGraph: edge (${edge.source} -> ${edge.target}) references an unknown node`
       );
     }
   }

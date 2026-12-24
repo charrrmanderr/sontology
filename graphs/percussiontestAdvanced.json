@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    { "id": "init" },
+    { "id": "bd", "sound": "bd" },
+    { "id": "cp", "sound": "cp" },
+    { "id": "v0", "note": "C4", "sound": "gm_epiano1" },
+    { "id": "v1", "note": "C4", "sound": "gm_epiano1" },
+    { "id": "v2", "note": "C4", "sound": "gm_epiano1" },
+    { "id": "v3", "note": "C4", "sound": "gm_epiano1" },
+    { "id": "v4", "note": "Eb4", "sound": "gm_epiano1" },
+    { "id": "v5", "note": "Eb4", "sound": "gm_epiano1" },
+    { "id": "v6", "note": "Eb4", "sound": "gm_epiano1" },
+    { "id": "v7", "note": "G4", "sound": "gm_epiano1" },
+    { "id": "v8", "note": "G4", "sound": "gm_epiano1" },
+    { "id": "v9", "note": "Bb4", "sound": "gm_epiano1" }
+  ],
+  "edges": [
+    { "source": "init", "target": "bd", "length": 1 },
+    { "source": "init", "target": "v0", "length": 1 },
+    { "source": "bd", "target": "cp", "length": 1 },
+    { "source": "cp", "target": "bd", "length": 1 },
+    { "source": "v0", "target": "v1", "length": 1 },
+    { "source": "v1", "target": "v2", "length": 1 },
+    { "source": "v2", "target": "v3", "length": 1 },
+    { "source": "v0", "target": "v4", "length": 1 },
+    { "source": "v4", "target": "v5", "length": 1 },
+    { "source": "v5", "target": "v6", "length": 1 },
+    { "source": "v5", "target": "v7", "length": 1 },
+    { "source": "v7", "target": "v8", "length": 1 },
+    { "source": "v7", "target": "v9", "length": 1 },
+    { "source": "v9", "target": "v0", "length": 1 }
+  ]
+}

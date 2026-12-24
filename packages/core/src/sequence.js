@@ -41,6 +41,7 @@ export function createGraphWalker(graph) {
       const durationBeats = outgoing[0]?.length ?? 1;
 
       events.push({
+         ...node,
         nodeId: node.id,
         note: node.note,
         beat: currentBeat,

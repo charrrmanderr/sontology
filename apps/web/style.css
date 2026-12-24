@@ -6,13 +6,22 @@
   padding: 0;
 }
 
+:root {
+  --glass-bg: rgba(20, 24, 22, 0.55);
+  --glass-bg-hover: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --text-main: #ffffff;
+  --accent-bg: #ffffff;
+  --accent-text: #141816;
+}
+
 html,
 body {
-  margin: 0;
-  padding: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* WATER */
   /* background-image: url('https://media.giphy.com/media/QjkkR8Nn0clgYcnOtC/giphy.gif'); */
@@ -25,90 +34,189 @@ body {
   background-repeat: no-repeat;
 }
 
+/* --- Transport Controls Dock --- */
 #controls {
   position: fixed;
-  bottom: 24px;
+  bottom: 28px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
+  align-items: center;
   gap: 8px;
+  padding: 8px 10px;
   z-index: 10;
+
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: var(--glass-shadow);
 }
 
 #controls button {
-  padding: 8px 16px;
-  font-family: system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  color: #000000;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid #000000;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: var(--text-main);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
   cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s ease;
 }
 
 #controls button:hover {
-  background: #000000;
-  color: #ffffff;
+  background: var(--glass-bg-hover);
+  transform: translateY(-1px);
 }
 
-#graph-selector {
-  position: fixed;
-  top: 24px;
-  left: 24px;
-  z-index: 10;
-  font-family: system-ui, sans-serif;
+#controls button:active {
+  transform: scale(0.92);
 }
 
-#btn-graph-menu {
-  padding: 8px 14px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #000000;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid #000000;
-  border-radius: 6px;
-  cursor: pointer;
+#controls button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
 }
 
-#btn-graph-menu:hover {
-  background: #000000;
-  color: #ffffff;
+/* Emphasize the primary Play/Pause button */
+#btn-play-pause {
+  width: 48px !important;
+  height: 48px !important;
+  background: var(--accent-bg) !important;
+  color: var(--accent-text) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
-#graph-menu {
-  list-style: none;
-  margin-top: 6px;
-  padding: 4px 0;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid #000000;
-  border-radius: 6px;
-  min-width: 140px;
+#btn-play-pause:hover {
+  background: #f0f4f2 !important;
+  transform: scale(1.06) !important;
 }
 
-#graph-menu.hidden {
+#btn-play-pause:active {
+  transform: scale(0.95) !important;
+}
+
+/* Nudge play triangle slightly right for optical centering */
+#btn-play-pause .icon-play {
+  margin-left: 2px;
+}
+
+/* Icon toggling via .is-playing class */
+#btn-play-pause .icon-pause {
   display: none;
 }
 
-#graph-menu li button {
-  width: 100%;
-  padding: 8px 14px;
-  text-align: left;
-  font-size: 14px;
-  color: #000000;
-  background: transparent;
-  border: none;
-  cursor: pointer;
+#btn-play-pause.is-playing .icon-play {
+  display: none;
 }
 
-#graph-menu li button:hover {
-  background: #000000;
+#btn-play-pause.is-playing .icon-pause {
+  display: block;
+}
+
+/* --- Top Bar Dropdowns (Graph & Theme Selectors) --- */
+#graph-selector,
+#theme-selector {
+  position: fixed;
+  top: 24px;
+  z-index: 10;
+}
+
+#graph-selector {
+  left: 24px;
+}
+
+#theme-selector {
+  right: 24px;
+}
+
+#btn-graph-menu,
+#btn-theme-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: var(--glass-shadow);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+#btn-graph-menu:hover,
+#btn-theme-menu:hover {
+  background: rgba(30, 36, 33, 0.7);
+}
+
+#btn-graph-menu:active,
+#btn-theme-menu:active {
+  transform: scale(0.96);
+}
+
+#graph-menu,
+#theme-menu {
+  list-style: none;
+  margin-top: 8px;
+  padding: 6px;
+  min-width: 170px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#graph-menu {
+  transform-origin: top left;
+}
+
+#theme-menu {
+  transform-origin: top right;
+}
+
+#graph-menu.hidden,
+#theme-menu.hidden {
+  display: none;
+}
+
+#graph-menu li button,
+#theme-menu li button {
+  width: 100%;
+  padding: 9px 14px;
+  text-align: left;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#graph-menu li button:hover,
+#theme-menu li button:hover {
+  background: var(--glass-bg-hover);
   color: #ffffff;
 }
 
-#graph-menu li button.active {
-  font-weight: 700;
-  text-decoration: underline;
+#graph-menu li button.active,
+#theme-menu li button.active {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-weight: 600;
 }
 
 canvas {

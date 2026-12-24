@@ -1,12 +1,12 @@
 {
   "nodes": [
-    { "id": "v0", "note": "C4", "radius": 24, "fillColor": "#ffffff", "strokeColor": "#000000", "lineWidth": 3 },
-    { "id": "v1", "note": "E4", "radius": 24, "fillColor": "#ffffff", "strokeColor": "#000000", "lineWidth": 3 },
-    { "id": "v2", "note": "G4", "radius": 24, "fillColor": "#ffffff", "strokeColor": "#000000", "lineWidth": 3 }
+    { "id": "v0", "note": "C4" },
+    { "id": "v1", "note": "E4" },
+    { "id": "v2", "note": "G4" }
   ],
   "edges": [
-    { "source": "v0", "target": "v0", "length": 1, "strokeColor": "#000000", "lineWidth": 2 },
-    { "source": "v0", "target": "v1", "length": 1, "strokeColor": "#000000", "lineWidth": 2 },
-    { "source": "v1", "target": "v2", "length": 1, "strokeColor": "#000000", "lineWidth": 2 }
+    { "source": "v0", "target": "v0", "length": 1 },
+    { "source": "v0", "target": "v1", "length": 1 },
+    { "source": "v1", "target": "v2", "length": 1 }
   ]
 }

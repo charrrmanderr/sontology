@@ -1,24 +1,37 @@
 /*
 This utilities script contains the following functions:
 - drawGraph
+- drawGraphFromTheme
 - computeForceLayout
 */
 
 import { drawVertex, defaultVertexStyle } from './vertex.js';
-import { drawEdge, defaultEdgeStyle } from './edge.js';
+import { drawEdge, defaultEdgeStyle, getTangentNeighbor } from './edge.js';
+import { basicTheme } from './themes/basic.js';
 
-export function drawGraph(ctx, width, height, graph, activeNodeIds = []) {
-  if (!ctx) {
-    throw new Error('drawGraph: valid 2D context is required');
-  }
-  if (!Array.isArray(activeNodeIds)) {
-    throw new Error(
-      `drawGraph: activeNodeIds must be an array, got ${typeof activeNodeIds}`
-    );
-  }
+export function drawGraphFromTheme(theme = basicTheme) {
+  return (ctx, width, height, graph, activeNodeIds = []) =>
+    drawGraph(ctx, width, height, graph, activeNodeIds, theme);
+}
+
+export function drawGraph(
+  ctx,
+  width,
+  height,
+  graph,
+  activeNodeIds = [],
+  theme = basicTheme
+) {
+
+  const {
+    vertexStyle = defaultVertexStyle,
+    edgeStyle = defaultEdgeStyle,
+  } = theme;
 
   ctx.clearRect(0, 0, width, height);
 
+  const centerX = width / 2;
+  const centerY = height / 2;
   const layoutRadius = Math.min(width, height) * 0.3;
   const positions = computeForceLayout(
     graph.nodes,
@@ -27,17 +40,53 @@ export function drawGraph(ctx, width, height, graph, activeNodeIds = []) {
     height / 2,
     layoutRadius
   );
+  for (const node of graph.nodes) {
+    const pos = positions[node.id];
+    if (pos) {
+      node.x = pos.x;
+      node.y = pos.y;
+    }
+  }
+
+  // Adjacency map (ignoring self-loops)
+  const neighbors = {};
+  for (const node of graph.nodes) {
+    neighbors[node.id] = [];
+  }
+  for (const edge of graph.edges) {
+    if (edge.source === edge.target) continue;
+    neighbors[edge.source]?.push(edge.target);
+    neighbors[edge.target]?.push(edge.source);
+  }
 
   // Edges
+  const edgeKeys = new Set(graph.edges.map((e) => `${e.source}->${e.target}`));
   for (const edge of graph.edges) {
     const start = positions[edge.source];
     const end = positions[edge.target];
 
     if (start && end) {
+      // Identify avg pos of previous and next edges
+      const prev = getTangentNeighbor(neighbors, positions, edge.source, edge.target);
+      const next = getTangentNeighbor(neighbors, positions, edge.target, edge.source);
+      // Identify 2-node cycles (edges need to be pushed apart)
+      const hasReverse =
+        edge.source !== edge.target &&
+        edgeKeys.has(`${edge.target}->${edge.source}`);
+      // Draw edges, handling self-loops and 2-node cycles
       drawEdge(ctx, start.x, start.y, end.x, end.y, {
-        ...defaultEdgeStyle,
-        strokeColor: edge.strokeColor ?? defaultEdgeStyle.strokeColor,
-        lineWidth: edge.lineWidth ?? defaultEdgeStyle.lineWidth,
+        ...edgeStyle,
+        strokeColor: edge.strokeColor ?? edgeStyle.strokeColor,
+        lineWidth: edge.lineWidth ?? edgeStyle.lineWidth,
+        geometry: {
+          centerX,
+          centerY,
+          prev,
+          next,
+          hasReverse,
+          ...edgeStyle.geometry,
+          ...edge.geometry,
+        },
       });
     }
   }
@@ -48,24 +97,22 @@ export function drawGraph(ctx, width, height, graph, activeNodeIds = []) {
     const isActive = activeNodeIds.includes(node.id);
 
     if (pos) {
-      const baseRadius = node.radius ?? defaultVertexStyle.radius;
+      const baseRadius = node.radius ?? vertexStyle.radius;
+      const activeScale = vertexStyle.activeScale ?? 1;
 
       drawVertex(ctx, pos.x, pos.y, {
-        ...defaultVertexStyle,
-        radius: isActive ? baseRadius * 1.25 : baseRadius,
-        fillColor: isActive ? '#000000' : (node.fillColor ?? defaultVertexStyle.fillColor),
-        strokeColor: node.strokeColor ?? defaultVertexStyle.strokeColor,
-        lineWidth: node.lineWidth ?? defaultVertexStyle.lineWidth,
+        ...vertexStyle,
+        isActive,
+        radius: isActive ? baseRadius * activeScale : baseRadius,
+        fillColor: isActive ? '#000000' : (node.fillColor ?? vertexStyle.fillColor),
+        strokeColor: node.strokeColor ?? vertexStyle.strokeColor,
+        lineWidth: node.lineWidth ?? vertexStyle.lineWidth,
       });
     }
   }
 }
 
 
-/**
- * Automatically computes a 2D graph layout using a force-directed
- * spring algorithm that respects edge weights (weight = 1 / length).
- */
 export function computeForceLayout(
   nodes,
   edges,
